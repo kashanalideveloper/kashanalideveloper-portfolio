@@ -124,7 +124,7 @@ export default function FaqPage() {
       />
 
       <main className="relative bg-white pb-16 sm:pb-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-4 pt-4">
             {faqs.map((item, idx) => (
               <details

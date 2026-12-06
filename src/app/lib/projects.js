@@ -5,6 +5,29 @@ export const LIVE_DEMO_URL_PLACEHOLDER = "https://your-project-live-demo.com";
 
 export const PROJECT_DATA = [
   {
+    title: "SANEM — National Employment Fair",
+    slug: "sanem-national-employment-fair",
+    category: "Employment Platform",
+    description:
+      "A digital home for Niger's Salon National de l'Emploi, connecting job seekers, employers, and career opportunities.",
+    longDescription:
+      "SANEM is a web experience for Niger's national employment fair. It introduces the event and guides visitors to job-seeker and recruiter journeys, while highlighting employment, training, and professional networking.",
+    liveDemo: "https://sane-kappa.vercel.app/",
+    github: "",
+    image: "/sanem-project.png",
+    technologies: ["Next.js", "Responsive Design", "Frontend Development"],
+    features: [
+      "Clear entry points for job seekers and recruiters",
+      "Event information for employment, training, and professional networking",
+      "Prominent calls to participate and explore opportunities",
+      "Responsive layout for mobile and desktop visitors",
+    ],
+    challenge:
+      "Making a national employment event easy to understand and navigate for job seekers, recruiters, and partners.",
+    solution:
+      "Structured the landing page around clear audience journeys, concise event messaging, and highly visible participation and opportunity links.",
+  },
+  {
     title: "Saim Tailor Management CMS",
     slug: "saim-tailor-management-cms",
     category: "Full-Stack Web App",
@@ -50,29 +73,6 @@ export const PROJECT_DATA = [
     features: ["Responsive Design", "Interactive UI", "Optimized Performance"],
     challenge: "Creating a highly interactive and aesthetically pleasing web interface.",
     solution: "Leveraged modern frontend frameworks to ensure smooth interactions and performant delivery.",
-  },
-  {
-    title: "SANEM — National Employment Fair",
-    slug: "sanem-national-employment-fair",
-    category: "Employment Platform",
-    description:
-      "A digital home for Niger's Salon National de l'Emploi, connecting job seekers, employers, and career opportunities.",
-    longDescription:
-      "SANEM is a web experience for Niger's national employment fair. It introduces the event and guides visitors to job-seeker and recruiter journeys, while highlighting employment, training, and professional networking.",
-    liveDemo: "https://sane-kappa.vercel.app/",
-    github: "",
-    image: "/sanem-project.png",
-    technologies: ["Next.js", "Responsive Design", "Frontend Development"],
-    features: [
-      "Clear entry points for job seekers and recruiters",
-      "Event information for employment, training, and professional networking",
-      "Prominent calls to participate and explore opportunities",
-      "Responsive layout for mobile and desktop visitors",
-    ],
-    challenge:
-      "Making a national employment event easy to understand and navigate for job seekers, recruiters, and partners.",
-    solution:
-      "Structured the landing page around clear audience journeys, concise event messaging, and highly visible participation and opportunity links.",
   },
   {
     title: "UNGE Medical Cannabis Website",

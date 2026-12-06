@@ -16,6 +16,16 @@ const GLOBAL_KEYWORDS = [
   "custom web application development",
   "affordable web development services",
   "SEO optimized web design agency",
+  "front-end development services Lahore Karachi Islamabad",
+  "hire React.js developer USA UK Canada UAE",
+  "AI web development services Pakistan",
+  "Core Web Vitals optimization specialist",
+  "custom SaaS development company",
+  "freelance web designer Pakistan",
+  "top web developer Lahore",
+  "responsive web design services",
+  "UI UX design and conversion optimization",
+  "javascript typescript web development",
 ];
 
 // Category-specific keywords — mixed into each article's metadata.

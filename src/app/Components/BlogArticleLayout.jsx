@@ -157,8 +157,11 @@ export default function BlogArticleLayout({
                 <h3 className="text-lg sm:text-xl font-bold text-brandInk uppercase tracking-tight mb-2">
                   Want help with <span className="text-brandPrimary">your project?</span>
                 </h3>
-                <p className="text-brandMuted text-sm font-light leading-relaxed max-w-xl mx-auto mb-5">
+                <p className="text-brandMuted text-sm font-light leading-relaxed max-w-xl mx-auto mb-4">
                   I build fast, modern and SEO-ready websites. Let&apos;s talk about what you need — I usually respond within a few hours.
+                </p>
+                <p className="text-xs text-brandInk font-medium mb-5">
+                  Have any doubts or questions about this article? Reach out directly via email at <a href={`mailto:${SITE.email}`} className="text-brandPrimary font-bold underline hover:text-brandSecondary transition-colors">{SITE.email}</a> and I will be happy to help!
                 </p>
                 <Link
                   href="/#contact"
