@@ -57,7 +57,7 @@ export default function Footer() {
       {/* Ambient Glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-72 h-16 bg-brandPrimary/10 blur-[80px] pointer-events-none -z-10 transform-gpu" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-4 sm:pb-6">
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 lg:items-start">
           {/* BRAND + INTRO */}
           <motion.div
@@ -253,7 +253,7 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM BAR */}
-        <div className="mt-12 pt-6 border-t border-brandLine flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 pt-3 border-t border-brandLine flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs font-mono text-brandMuted/70 dark:text-slate-400 tracking-wide text-center">
             &copy; {currentYear} {SITE.name}. {t("allRightsReserved")}. Built with
             Next.js & Tailwind CSS in {SITE.location.label}.

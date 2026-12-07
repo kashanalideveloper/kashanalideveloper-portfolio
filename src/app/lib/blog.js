@@ -562,4 +562,34 @@ export const ARTICLES = [
     readTime: "8 min read",
     image: "/Next.jsvsReactWhichOneShouldYouChoosein2026.jpg",
   },
+  {
+    slug: "how-to-earn-money-online-in-pakistan-without-investment",
+    title: "How to Earn Money Online in Pakistan Without Investment for Students & Teenagers",
+    excerpt:
+      "Learn how to earn money online in pakistan without investment for students, free at home, as a teenager, by watching ads, typing jobs, freelancing, data entry, and how to get free money in pakistan with JazzCash and EasyPaisa withdrawals.",
+    date: "October 2026",
+    category: "Career",
+    readTime: "12 min read",
+    image: "/earnmoneyonline.jpg",
+  },
+  {
+    slug: "how-to-make-money-online-in-pakistan-without-investment",
+    title: "How to Make Money Online in Pakistan Without Investment: Free at Home Guide",
+    excerpt:
+      "Discover how to make money online in pakistan without investment, how to get free money in pakistan, online jobs for students, part-time work from home, YouTube, affiliate marketing, and daily earning apps in Pakistan.",
+    date: "October 2026",
+    category: "Career",
+    readTime: "12 min read",
+    image: "/how-to-make-money-online-in-pakistan-without-investment.webp.webp",
+  },
+  {
+    slug: "how-to-hunt-seo-clients-and-shopify-products-pakistan",
+    title: "How to Hunt SEO Clients and Find Winning Shopify Products in Pakistan",
+    excerpt:
+      "A complete blueprint on how to hunt SEO clients internationally and locally, plus how to hunt product for Shopify in pakistan for high-profit e-commerce stores.",
+    date: "October 2026",
+    category: "Marketing",
+    readTime: "11 min read",
+    image: "/HowtoImproveWebsiteSpeedandSEOforHigherRankings.jpg",
+  }
 ];

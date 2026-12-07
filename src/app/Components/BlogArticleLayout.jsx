@@ -30,10 +30,17 @@ export default function BlogArticleLayout({
 
   // Related posts: same category, exclude self, take 3
   const related = ARTICLES.filter((a) => a.category === category && a.slug !== slug).slice(0, 3);
-  // Recent for sidebar
-  const recent = ARTICLES.filter((a) => a.slug !== slug).slice(0, 4);
+  // Recent for sidebar (take 5)
+  const recent = ARTICLES.filter((a) => a.slug !== slug).slice(0, 5);
 
   const [activeId, setActiveId] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(articleUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -118,9 +125,73 @@ export default function BlogArticleLayout({
             {/* ── ARTICLE CONTENT ── */}
             <article className="flex-1 min-w-0">
               {/* Intro */}
-              <p className="text-base sm:text-lg text-brandInk dark:text-brandInk leading-relaxed font-medium border-l-4 border-brandPrimary pl-4 mb-10">
+              <p className="text-base sm:text-lg text-brandInk dark:text-brandInk leading-relaxed font-medium border-l-4 border-brandPrimary pl-4 mb-8">
                 {intro}
               </p>
+
+              {/* Share This Article Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 my-8 p-4 rounded-2xl bg-brandSoft/40 border border-brandLine/80 shadow-xs">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-brandInk flex items-center gap-2">
+                  <svg className="w-4 h-4 text-brandPrimary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  Share this article:
+                </span>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    onClick={handleCopyLink}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine text-xs font-semibold text-brandInk hover:border-brandPrimary transition-all shadow-xs cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <svg className="w-3.5 h-3.5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                        <span className="text-green-500 font-bold">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-3.5 h-3.5 text-brandMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                        <span>Copy Link</span>
+                      </>
+                    )}
+                  </button>
+                  
+                  <a
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(articleUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine text-xs font-semibold text-brandInk hover:border-brandPrimary transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>Twitter / X</span>
+                  </a>
+
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine text-xs font-semibold text-brandInk hover:border-brandPrimary transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>Facebook</span>
+                  </a>
+
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine text-xs font-semibold text-brandInk hover:border-brandPrimary transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>LinkedIn</span>
+                  </a>
+
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} - ${articleUrl}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine text-xs font-semibold text-brandInk hover:border-brandPrimary transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
 
               <div className="space-y-10">
                 {sections.map((section, index) => (
@@ -204,7 +275,7 @@ export default function BlogArticleLayout({
                     {related.map((a) => (
                       <Link key={a.slug} href={`/blog/${a.slug}`}
                         className="group flex flex-col rounded-xl border border-brandLine bg-brandBg hover:border-brandPrimary/30 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
-                        <div className="relative w-full aspect-video bg-brandSoft overflow-hidden">
+                        <div className="relative w-1-full aspect-video bg-brandSoft overflow-hidden">
                           <Image src={a.image} alt={a.title} fill sizes="240px" className="object-cover group-hover:scale-[1.03] transition-transform duration-400" />
                         </div>
                         <div className="p-3">
@@ -287,6 +358,60 @@ export default function BlogArticleLayout({
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              {/* Expert Services Sidebar Widget */}
+              <div className="rounded-2xl border border-brandPrimary/30 bg-gradient-to-b from-brandPrimary/5 to-white dark:to-slate-900 p-6 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)]">
+                <h3 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary animate-ping" />
+                  Popular Services
+                </h3>
+                <p className="text-xs text-brandMuted dark:text-slate-300 mb-4 font-light">
+                  Need professional web engineering or a custom solution? Explore my core offerings:
+                </p>
+                <ul className="space-y-2 text-xs font-semibold text-brandInk dark:text-white">
+                  <li>
+                    <Link href="/services" className="block p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine hover:border-brandPrimary hover:text-brandPrimary transition-all">
+                      Custom Web Development
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services" className="block p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine hover:border-brandPrimary hover:text-brandPrimary transition-all">
+                      Next.js & React Apps
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services" className="block p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine hover:border-brandPrimary hover:text-brandPrimary transition-all">
+                      WordPress Solutions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services" className="block p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-brandLine hover:border-brandPrimary hover:text-brandPrimary transition-all">
+                      Performance & SEO
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Direct Contact Sidebar Widget */}
+              <div className="rounded-2xl border border-brandLine/80 bg-white dark:bg-slate-900 dark:border-slate-800 p-6 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)]">
+                <h3 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary" />
+                  Direct Contact
+                </h3>
+                <p className="text-xs text-brandMuted dark:text-slate-300 mb-4 font-light">
+                  Have questions or need a custom quote? Reach out directly to Malik Kashan:
+                </p>
+                <div className="space-y-3 text-xs">
+                  <a href={`tel:${SITE.phoneIntl}`} className="flex items-center gap-2.5 text-brandInk dark:text-white hover:text-brandPrimary font-medium transition-colors">
+                    <svg className="w-4 h-4 text-brandPrimary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    <span>{SITE.phoneDisplay}</span>
+                  </a>
+                  <a href={`mailto:${SITE.email}`} className="flex items-center gap-2.5 text-brandInk dark:text-white hover:text-brandPrimary font-medium transition-colors break-all">
+                    <svg className="w-4 h-4 text-brandPrimary shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    <span>{SITE.email}</span>
+                  </a>
+                </div>
               </div>
 
               {/* CTA */}
