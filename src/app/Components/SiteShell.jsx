@@ -1,17 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
+import SearchModal from "./SearchModal";
+import MobileNavModal from "./MobileNavModal";
 import { whatsappLink, SITE } from "../lib/site";
 
 export default function SiteShell({ children }) {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <>
-      <Header />
+      <Header
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+      />
       {children}
       <Footer />
+
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <MobileNavModal isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
 
       <a
         href={whatsappLink()}
