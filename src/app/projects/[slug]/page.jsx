@@ -46,8 +46,26 @@ export default async function ProjectDetailPage({ params }) {
     project.liveDemo !== LIVE_DEMO_URL_PLACEHOLDER &&
     project.liveDemo !== "";
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.description,
+    applicationCategory: project.category,
+    operatingSystem: "All",
+    author: {
+      "@type": "Person",
+      name: SITE.name,
+      url: SITE.url,
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <PageHeader
         badge={project.category}
         title={project.title}

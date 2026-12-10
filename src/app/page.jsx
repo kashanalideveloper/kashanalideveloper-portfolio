@@ -27,7 +27,7 @@ const sectionVariants = {
 
 export default function Home() {
   const sections = [
-    { id: "hero", Component: Hero, extraClass: "mb-20 sm:mb-24" },
+    { id: "hero", Component: Hero, extraClass: "mb-12 sm:mb-16" },
     { id: "trustbar", Component: TrustBar, extraClass: "" },
     { id: "services", Component: ServicesPreview, extraClass: "" },
     { id: "why", Component: WhyWorkWithMe, extraClass: "" },

@@ -591,5 +591,15 @@ export const ARTICLES = [
     category: "Marketing",
     readTime: "11 min read",
     image: "/HowtoImproveWebsiteSpeedandSEOforHigherRankings.jpg",
+  },
+  {
+    slug: "building-a-modern-task-management-system-nextjs",
+    title: "Building a Modern Task Management System with Next.js and React",
+    excerpt:
+      "Explore how I built a full-stack Task Management System featuring real-time workflows, interactive Kanban boards, and high-speed Next.js architecture. Test the live demo at task-managenment-system.vercel.app.",
+    date: "October 2026",
+    category: "Development",
+    readTime: "8 min read",
+    image: "/taskmaganmenttool.png",
   }
 ];

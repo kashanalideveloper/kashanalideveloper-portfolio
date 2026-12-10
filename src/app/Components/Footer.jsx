@@ -50,6 +50,7 @@ export default function Footer() {
   const legalLinks = [
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Terms & Conditions", href: "/terms-conditions" },
+    { name: "Disclaimer", href: "/disclaimer" },
   ];
 
   return (

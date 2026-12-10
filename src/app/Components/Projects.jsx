@@ -323,7 +323,7 @@ export default function Projects() {
             content="https://schema.org/OrderAscending"
           />
 
-          {PROJECT_DATA.filter(p => p.liveDemo && p.liveDemo !== LIVE_DEMO_URL_PLACEHOLDER).slice(0, 9).map((project, idx) => (
+          {PROJECT_DATA.filter(p => p.liveDemo && p.liveDemo !== LIVE_DEMO_URL_PLACEHOLDER).map((project, idx) => (
             <ProjectCard key={project.title} project={project} index={idx} />
           ))}
         </motion.div>

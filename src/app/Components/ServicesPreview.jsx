@@ -121,7 +121,7 @@ export default function ServicesPreview() {
   const { t } = useLanguage();
 
   return (
-    <section id="services" className="py-20 sm:py-28 bg-brandBg border-t border-brandLine font-sans scroll-mt-28">
+    <section id="services" className="py-12 sm:py-16 bg-brandBg border-t border-brandLine font-sans scroll-mt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section header */}

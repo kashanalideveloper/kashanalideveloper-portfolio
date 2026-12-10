@@ -373,4 +373,27 @@ export const PROJECT_DATA = [
     solution:
       "Created a clean matrix toggle interface with immediate validation and clear visual feedback for permission states.",
   },
+  {
+    title: "Task Management System",
+    slug: "task-management-system",
+    category: "Full-Stack Web App",
+    description:
+      "A modern task management and team productivity system for organizing workflows, tracking project milestones, and collaborating in real time.",
+    longDescription:
+      "The Task Management System is a robust web application designed to help teams streamline daily operations, assign tasks, monitor progress via interactive Kanban boards, and meet project deadlines efficiently with secure authentication and real-time database synchronization.",
+    liveDemo: "https://task-managenment-system.vercel.app/",
+    github: "",
+    image: "/taskmaganmenttool.png",
+    technologies: ["React.js", "Next.js", "Tailwind CSS", "REST API", "Database"],
+    features: [
+      "Interactive task boards and workflow status pipelines",
+      "Team member assignment and priority tagging",
+      "Real-time progress tracking and completion analytics",
+      "Secure user authentication and responsive layout",
+    ],
+    challenge:
+      "Building a frictionless drag-and-drop or status-update workflow that keeps teams synchronized across multiple devices without latency.",
+    solution:
+      "Engineered an optimized React component state architecture paired with responsive Tailwind UI layouts and fast API routing.",
+  },
 ];

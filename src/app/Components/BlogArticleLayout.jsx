@@ -193,6 +193,57 @@ export default function BlogArticleLayout({
                 </div>
               </div>
 
+              {/* 4-Column Quick Summary / Specification Table */}
+              <div className="my-8 rounded-2xl border border-brandLine/80 bg-white dark:bg-brandCard overflow-hidden shadow-xs">
+                <div className="px-5 py-3.5 border-b border-brandLine bg-brandSoft/50 flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-brandPrimary flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-brandPrimary animate-pulse" />
+                    Topic Specification &amp; Engineering Matrix
+                  </span>
+                  <span className="text-[10px] font-mono text-brandMuted uppercase tracking-widest hidden sm:inline-block">
+                    4-Column Summary
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-brandLine bg-brandSoft/20 text-brandInk font-mono text-[11px] uppercase tracking-wider">
+                        <th className="py-3 px-4 font-bold">1. Technical Domain</th>
+                        <th className="py-3 px-4 font-bold">2. Industry Standard</th>
+                        <th className="py-3 px-4 font-bold">3. Performance / Impact</th>
+                        <th className="py-3 px-4 font-bold">4. Recommended Stack</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-brandLine/60 text-brandMuted">
+                      <tr className="hover:bg-brandSoft/30 transition-colors">
+                        <td className="py-3.5 px-4 font-semibold text-brandInk">Architecture &amp; Design</td>
+                        <td className="py-3.5 px-4">Component-Driven &amp; Modular</td>
+                        <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-medium">+40% Code Reusability</td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-brandPrimary">React / Next.js</td>
+                      </tr>
+                      <tr className="hover:bg-brandSoft/30 transition-colors">
+                        <td className="py-3.5 px-4 font-semibold text-brandInk">Speed &amp; Core Vitals</td>
+                        <td className="py-3.5 px-4">Sub-1.5s LCP &amp; 0 CLS</td>
+                        <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-medium">95+ Lighthouse Score</td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-brandPrimary">SSR / Edge Cache</td>
+                      </tr>
+                      <tr className="hover:bg-brandSoft/30 transition-colors">
+                        <td className="py-3.5 px-4 font-semibold text-brandInk">Search &amp; Indexability</td>
+                        <td className="py-3.5 px-4">Semantic HTML &amp; Schema</td>
+                        <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-medium">Faster Google Indexing</td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-brandPrimary">JSON-LD / Metadata</td>
+                      </tr>
+                      <tr className="hover:bg-brandSoft/30 transition-colors">
+                        <td className="py-3.5 px-4 font-semibold text-brandInk">Security &amp; Delivery</td>
+                        <td className="py-3.5 px-4">HTTPS, Sanitization &amp; CDN</td>
+                        <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-medium">Zero-Downtime Reliability</td>
+                        <td className="py-3.5 px-4 font-mono text-[11px] text-brandPrimary">Vercel / Cloudflare</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
               <div className="space-y-10">
                 {sections.map((section, index) => (
                   <section key={section.heading} id={`article-section-${index + 1}`} className="scroll-mt-28">
@@ -290,7 +341,7 @@ export default function BlogArticleLayout({
             </article>
 
             {/* ── RIGHT SIDEBAR ── */}
-            <aside className="lg:w-72 xl:w-80 shrink-0 space-y-6 lg:pt-0">
+            <aside className="lg:w-80 xl:w-96 shrink-0 space-y-6 lg:pt-0">
               <BlogNewsletterSignup />
 
               {/* Table of contents */}
@@ -337,27 +388,39 @@ export default function BlogArticleLayout({
                 </div>
               )}
 
-              {/* Recent posts */}
+              {/* Featured Case Study Sidebar Widget */}
               <div className="rounded-2xl border border-brandLine/80 bg-white dark:bg-slate-900 dark:border-slate-800 p-6 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)]">
-                <h3 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-4 flex items-center gap-2">
+                <h3 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-3 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary" />
-                  Recent Articles
+                  Featured Case Study
                 </h3>
-                <ul className="space-y-4">
-                  {recent.map((a) => (
-                    <li key={a.slug}>
-                      <Link href={`/blog/${a.slug}`} className="flex items-center gap-3.5 group p-1.5 -mx-1.5 rounded-xl hover:bg-brandBg dark:hover:bg-slate-800 transition-all">
-                        <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-brandSoft border border-brandLine/50 shadow-sm">
-                          <Image src={a.image} alt={a.title} fill sizes="56px" className="object-cover group-hover:scale-105 transition-transform duration-300" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-brandInk dark:text-white group-hover:text-brandPrimary transition-colors leading-snug line-clamp-2">{a.title}</p>
-                          <p className="text-[10px] font-mono text-brandMuted/70 dark:text-slate-400 mt-1 uppercase">{a.date}</p>
-                        </div>
-                      </Link>
-                    </li>
+                <Link href="/projects/sanem-national-employment-fair" className="group block rounded-xl overflow-hidden border border-brandLine/50 bg-brandBg dark:bg-slate-800 transition-all hover:border-brandPrimary/40">
+                  <div className="relative w-full aspect-video bg-brandSoft">
+                    <Image src="/sanem-project.png" alt="SANEM Project" fill sizes="280px" className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div className="p-3.5">
+                    <p className="text-xs font-bold text-brandInk dark:text-white group-hover:text-brandPrimary transition-colors">SANEM — Employment Platform</p>
+                    <p className="text-[11px] text-brandMuted dark:text-slate-300 font-light mt-1 line-clamp-2">High-performance Next.js application connecting job seekers and recruiters.</p>
+                  </div>
+                </Link>
+              </div>
+
+              {/* Core Technologies Sidebar Widget */}
+              <div className="rounded-2xl border border-brandLine/80 bg-white dark:bg-slate-900 dark:border-slate-800 p-6 shadow-[0_4px_20px_-4px_rgba(15,23,42,0.05)]">
+                <h3 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary" />
+                  Core Tech Stack
+                </h3>
+                <p className="text-xs text-brandMuted dark:text-slate-300 mb-4 font-light">
+                  Technologies I use to build scalable, high-speed digital products:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {["Next.js 16", "React 19", "Tailwind CSS", "TypeScript", "Node.js", "WordPress", "GraphQL", "REST APIs"].map((tech) => (
+                    <span key={tech} className="text-[11px] font-mono bg-brandSoft dark:bg-slate-800 text-brandInk dark:text-slate-200 px-3 py-1 rounded-lg border border-brandLine">
+                      {tech}
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
 
               {/* Expert Services Sidebar Widget */}
