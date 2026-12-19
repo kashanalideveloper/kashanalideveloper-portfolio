@@ -42,6 +42,14 @@ export default function BlogArticleLayout({
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const handleTocClick = (e, id) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       const headingElements = sections.map((_, i) => document.getElementById(`article-section-${i + 1}`)).filter(Boolean);

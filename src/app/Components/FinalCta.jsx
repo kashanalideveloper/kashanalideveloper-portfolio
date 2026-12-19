@@ -35,7 +35,7 @@ export default function FinalCta() {
               href="/contact"
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-brandPrimary text-white text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-brandSecondary transition-all shadow-lg shadow-brandPrimary/25"
             >
-              Start Your Project
+              Send an Email
             </Link>
             <a
               href={whatsappLink()}
@@ -43,7 +43,7 @@ export default function FinalCta() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-white dark:bg-slate-800 text-brandInk dark:text-white text-xs font-bold uppercase tracking-widest rounded-xl border border-brandLine dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600 transition-all"
             >
-              Chat on WhatsApp
+              Book a Free Call
             </a>
           </div>
         </div>

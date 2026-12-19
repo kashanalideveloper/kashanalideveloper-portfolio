@@ -121,8 +121,8 @@ export default function SearchModal({ isOpen, onClose }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, services, articles..."
-            className="w-full text-lg sm:text-2xl text-brandInk dark:text-white bg-transparent focus:outline-none placeholder:text-brandMuted/50 font-sans"
+            placeholder="Search projects, services, tech stack, articles..."
+            className="w-full text-lg sm:text-2xl text-brandInk dark:text-white bg-transparent focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-400 font-sans"
           />
           <button
             onClick={onClose}
@@ -134,15 +134,31 @@ export default function SearchModal({ isOpen, onClose }) {
 
         <div className="mt-8 max-h-[75vh] overflow-y-auto space-y-6 pr-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {!q && (
-            <p className="text-sm text-brandMuted text-center py-10 font-mono">
-              Start typing to search across the portfolio...
-            </p>
+            <div className="text-center py-12 px-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-brandPrimary/20 border border-brandPrimary/30 flex items-center justify-center text-brandPrimary">
+                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <p className="text-base sm:text-lg font-semibold text-white mb-1">
+                Type to search across projects, services & articles
+              </p>
+              <p className="text-xs sm:text-sm text-slate-300 font-normal max-w-md mx-auto">
+                Search by keyword, technology (Next.js, React, WordPress) or client requirements
+              </p>
+            </div>
           )}
 
           {q && !hasResults && (
-            <p className="text-sm text-brandMuted text-center py-10 font-mono">
-              No results found for &ldquo;{query}&rdquo;
-            </p>
+            <div className="text-center py-12 px-4 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md">
+              <p className="text-base font-semibold text-white mb-1">
+                No results found for &ldquo;{query}&rdquo;
+              </p>
+              <p className="text-xs text-slate-300">
+                Try searching for keywords like &ldquo;Next.js&rdquo;, &ldquo;React&rdquo;, &ldquo;WordPress&rdquo;, or &ldquo;Development&rdquo;.
+              </p>
+            </div>
           )}
 
           {matchingServices.length > 0 && (
