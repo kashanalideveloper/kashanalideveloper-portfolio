@@ -17,7 +17,7 @@ SEO Ready with Schema Markup
 🔗 Links:
 Portfolio: https://kashanalideveloper-portfolio.vercel.app/
 Email: kashanalikot@gmail.com
-GitHub: https://github.com/kashanali-dev
+GitHub: https://github.com/kashanalideveloper/
 🛠️ Tech Stack:
 Next.js, React, TypeScript, Tailwind CSS, WordPress, WooCommerce, Node.js
 

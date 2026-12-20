@@ -26,15 +26,23 @@ export default function Footer() {
       href: "/services/web-development",
     },
     {
-      name: "WordPress Development",
-      href: "/services/wordpress-development",
-    },
-    {
       name: "React.js Applications",
       href: "/services/react-development",
     },
     {
-      name: "UI/UX Design",
+      name: "Next.js Development",
+      href: "/services/nextjs-development",
+    },
+    {
+      name: "WordPress Development",
+      href: "/services/wordpress-development",
+    },
+    {
+      name: "WooCommerce Stores",
+      href: "/services/woocommerce-development",
+    },
+    {
+      name: "Website Redesign",
       href: "/services/website-redesign",
     },
     {
