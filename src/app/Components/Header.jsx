@@ -110,28 +110,34 @@ export default function Header({ onOpenSearch, onOpenMobileMenu }) {
             </Link>
 
             {isServicesOpen && (
-              <div className="absolute top-full left-0 mt-2 w-80 bg-white dark:bg-brandCard backdrop-blur-xl rounded-2xl shadow-xl border border-brandLine p-4 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="mb-3 pb-3 border-b border-brandLine">
-                  <p className="text-[10px] font-mono tracking-widest text-brandPrimary uppercase mb-2 font-bold">
+              <div 
+                className="absolute top-full left-0 mt-3 w-80 bg-white/98 dark:bg-brandCard/98 backdrop-blur-2xl rounded-3xl shadow-2xl border border-brandLine/80 p-5 z-50 transition-all duration-150 ease-out origin-top animate-in fade-in zoom-in-95"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <div className="mb-4 pb-3.5 border-b border-brandLine/60">
+                  <p className="text-[10px] font-mono tracking-widest text-brandPrimary uppercase mb-2.5 font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary animate-pulse" />
                     {t("customDevelopment")}
                   </p>
                   <div className="space-y-1">
                     {customServices.map((s) => (
                       <Link key={s.name} href={s.href} onClick={() => setIsServicesOpen(false)}
-                        className="block px-3 py-1.5 text-xs font-semibold text-brandInk dark:text-slate-200 hover:bg-brandPrimary/10 hover:text-brandPrimary rounded-xl transition-colors">
+                        className="block px-3.5 py-2 text-xs font-semibold text-brandInk dark:text-slate-200 hover:bg-brandPrimary/10 hover:text-brandPrimary rounded-xl transition-colors duration-150">
                         {s.name}
                       </Link>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <p className="text-[10px] font-mono tracking-widest text-brandMuted uppercase mb-2 font-bold">
+                  <p className="text-[10px] font-mono tracking-widest text-brandMuted uppercase mb-2.5 font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brandMuted" />
                     {t("cmsOptimization")}
                   </p>
                   <div className="space-y-1">
                     {otherServices.map((s) => (
                       <Link key={s.name} href={s.href} onClick={() => setIsServicesOpen(false)}
-                        className="block px-3 py-1.5 text-xs font-semibold text-brandInk dark:text-slate-200 hover:bg-brandPrimary/10 hover:text-brandPrimary rounded-xl transition-colors">
+                        className="block px-3.5 py-2 text-xs font-semibold text-brandInk dark:text-slate-200 hover:bg-brandPrimary/10 hover:text-brandPrimary rounded-xl transition-colors duration-150">
                         {s.name}
                       </Link>
                     ))}

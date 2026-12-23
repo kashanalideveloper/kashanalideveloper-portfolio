@@ -25,7 +25,7 @@ const CATEGORIES = [...new Set(ARTICLES.map((a) => a.category))];
 
 // Recent 5 articles for sidebar
 const RECENT = ARTICLES.slice(0, 5);
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 8;
 
 function blogHref(category, page = 1) {
   const params = new URLSearchParams();
@@ -67,19 +67,38 @@ export default async function BlogPage({ searchParams }) {
       />
 
       <main className="relative bg-white pb-16 sm:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
-            {/* ── LEFT SIDEBAR ── */}
-            <aside className="flex h-full flex-col gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+          {/* Mobile Category Quick Switcher */}
+          <div className="lg:hidden mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none no-scrollbar">
+              {["All", ...CATEGORIES].map((cat) => (
+                <Link
+                  key={cat}
+                  href={blogHref(cat)}
+                  className={`shrink-0 text-xs px-3.5 py-1.5 rounded-full font-medium transition-all ${
+                    selectedCategory === cat
+                      ? "bg-brandPrimary text-white shadow-xs font-semibold"
+                      : "bg-brandBg text-brandMuted border border-brandLine hover:text-brandPrimary"
+                  }`}
+                >
+                  {cat === "All" ? "All" : cat}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+            {/* ── LEFT SIDEBAR (On desktop it is left, on mobile it sits below articles cleanly) ── */}
+            <aside className="order-2 lg:order-1 flex h-full flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
               {/* About widget */}
-              <div className="rounded-2xl border border-brandLine bg-brandBg p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-11 h-11 rounded-full overflow-hidden border border-brandPrimary/20 shrink-0">
+              <div className="rounded-3xl border border-brandLine bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-3.5 mb-3.5">
+                  <div className="w-12 h-12 rounded-2xl overflow-hidden border border-brandPrimary/20 shrink-0 bg-brandSoft shadow-inner">
                     <Image
                       src="/favicon.png"
                       alt="Malik Kashan"
-                      width={44}
-                      height={44}
+                      width={48}
+                      height={48}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -87,8 +106,8 @@ export default async function BlogPage({ searchParams }) {
                     <p className="text-sm font-bold text-brandInk">
                       Malik Kashan
                     </p>
-                    <p className="text-[10px] font-mono text-brandMuted uppercase tracking-wider">
-                      Web Developer
+                    <p className="text-[10px] font-mono text-brandPrimary font-semibold uppercase tracking-widest">
+                      Frontend Developer
                     </p>
                   </div>
                 </div>
@@ -98,9 +117,9 @@ export default async function BlogPage({ searchParams }) {
                 </p>
               </div>
 
-              {/* Categories */}
-              <div className="rounded-2xl border border-brandLine bg-brandBg p-6">
-                <h2 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-4 flex items-center gap-2">
+              {/* Categories (Desktop) */}
+              <div className="hidden lg:block rounded-3xl border border-brandLine bg-white p-6 shadow-sm">
+                <h2 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-4 flex items-center gap-2 font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary" />
                   Categories
                 </h2>
@@ -115,14 +134,14 @@ export default async function BlogPage({ searchParams }) {
                         <Link
                           href={blogHref(cat)}
                           aria-current={selectedCategory === cat ? "page" : undefined}
-                          className={`flex items-center justify-between text-xs transition-colors py-1 border-b border-brandLine/50 last:border-0 ${
+                          className={`flex items-center justify-between text-xs transition-colors py-2 px-3 rounded-xl border border-transparent ${
                             selectedCategory === cat
-                              ? "text-brandPrimary"
-                              : "text-brandMuted hover:text-brandPrimary"
+                              ? "bg-brandPrimary/10 text-brandPrimary border-brandPrimary/20 font-bold"
+                              : "text-brandMuted hover:bg-brandBg hover:text-brandPrimary"
                           }`}
                         >
-                          <span className="font-medium">{cat === "All" ? "All Articles" : cat}</span>
-                          <span className="text-[10px] font-mono bg-brandPrimary/10 text-brandPrimary px-2 py-0.5 rounded-full">
+                          <span>{cat === "All" ? "All Articles" : cat}</span>
+                          <span className="text-[10px] font-mono bg-brandBg text-brandMuted px-2 py-0.5 rounded-md border border-brandLine">
                             {count}
                           </span>
                         </Link>
@@ -133,8 +152,8 @@ export default async function BlogPage({ searchParams }) {
               </div>
 
               {/* Recent Posts */}
-              <div className="rounded-2xl border border-brandLine bg-brandBg p-6">
-                <h2 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-4 flex items-center gap-2">
+              <div className="rounded-3xl border border-brandLine bg-white p-6 shadow-sm">
+                <h2 className="text-[11px] font-mono tracking-widest text-brandPrimary uppercase mb-4 flex items-center gap-2 font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-brandPrimary" />
                   Recent Posts
                 </h2>
@@ -143,14 +162,14 @@ export default async function BlogPage({ searchParams }) {
                     <li key={a.slug}>
                       <Link
                         href={`/blog/${a.slug}`}
-                        className="flex items-start gap-3 group"
+                        className="flex items-start gap-3.5 group p-2 rounded-2xl transition-colors hover:bg-brandBg"
                       >
-                        <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-brandSoft">
+                        <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-brandSoft border border-brandLine">
                           <Image
                             src={a.image}
                             alt={a.title}
                             fill
-                            className="object-cover"
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
                             sizes="56px"
                           />
                         </div>
@@ -169,16 +188,16 @@ export default async function BlogPage({ searchParams }) {
               </div>
 
               {/* Hire Me CTA */}
-              <div className="mt-auto rounded-2xl bg-brandPrimary p-6 text-center">
-                <p className="text-white font-bold text-sm mb-1">
+              <div className="rounded-3xl bg-brandPrimary p-6 text-center shadow-lg shadow-brandPrimary/20 text-white">
+                <p className="font-bold text-base mb-1 uppercase tracking-tight">
                   Need a Website?
                 </p>
-                <p className="text-white/70 text-xs font-light mb-4">
+                <p className="text-white/80 text-xs font-light mb-5">
                   Let&apos;s build something fast and modern together.
                 </p>
                 <Link
                   href="/#contact"
-                  className="inline-flex items-center justify-center px-5 py-2 bg-white text-brandPrimary text-[11px] font-bold uppercase tracking-widest rounded-xl hover:bg-brandBg transition-colors"
+                  className="inline-flex items-center justify-center w-full px-5 py-3 bg-white text-brandPrimary text-xs font-bold uppercase tracking-widest rounded-xl shadow hover:bg-brandBg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                 >
                   Hire Me →
                 </Link>
@@ -186,7 +205,7 @@ export default async function BlogPage({ searchParams }) {
             </aside>
 
             {/* ── MAIN ARTICLES GRID ── */}
-            <section className="flex min-w-0 flex-col">
+            <section className="order-1 lg:order-2 flex min-w-0 flex-col">
               <div className="mb-5 flex items-center justify-between gap-3">
                 <p className="text-xs text-brandMuted">
                   Showing{" "}
@@ -205,12 +224,12 @@ export default async function BlogPage({ searchParams }) {
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
                 {pageArticles.map((article) => (
                   <Link
                     key={article.slug}
                     href={`/blog/${article.slug}`}
-                    className="group relative overflow-hidden flex flex-col justify-between w-full rounded-2xl bg-brandBg border border-brandLine transition-all duration-300 hover:-translate-y-1 hover:border-brandPrimary/30 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.1)]"
+                    className="group relative overflow-hidden flex flex-col justify-between w-full h-full rounded-2xl bg-brandBg border border-brandLine transition-all duration-300 hover:-translate-y-1 hover:border-brandPrimary/30 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.1)]"
                   >
                     <div className="relative block w-full aspect-video overflow-hidden bg-brandSoft">
                       <BlogCardImage

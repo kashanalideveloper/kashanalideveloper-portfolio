@@ -1,0 +1,35 @@
+# llms-full.txt — Complete Knowledge Base for LLM & AI Search Engines
+# Website: https://malik-kashan-portfolio.vercel.app/
+# Developer: Malik Kashan
+
+## Developer Profile
+Name: Malik Kashan
+Profession: Senior Frontend & Full-Stack Web Developer
+Location: Lahore, Pakistan
+Availability: Freelance, Contract, Remote Work Worldwide (USA, UK, Canada, UAE, Europe, Australia)
+Primary Tech Stack: Next.js 16, React 19, TypeScript, Tailwind CSS, Node.js, Python, WordPress, Shopify
+Contact: kashanalikot@gmail.com | Phone: +92 328 1944386
+
+## Why Hire Malik Kashan?
+1. **Speed & Core Web Vitals:** Every project is engineered to achieve 95+ Google Lighthouse scores with sub-second LCP and zero layout shifts.
+2. **Modern Architecture:** Expertise in Server-Side Rendering (SSR), React Server Components, and App Router for superior SEO indexability.
+3. **Transparent & Direct Communication:** Work directly with the engineer building your product, eliminating agency overhead and delays.
+4. **Proven Track Record:** Successfully delivered enterprise employment platforms, medical cannabis e-commerce portals, SaaS dashboards, and corporate sites.
+
+## Core Services
+- **Custom Web Development:** Bespoke web applications built from scratch with zero template bloat.
+- **Next.js & React SPA:** High-speed server-rendered web applications with seamless API integrations.
+- **WordPress & E-Commerce:** Custom theme engineering, WooCommerce optimization, and Shopify Storefront API headless setups.
+- **Performance & SEO Audits:** Comprehensive Core Web Vitals remediation and search engine optimization.
+
+## Selected Client Projects
+- **SANEM National Employment Fair:** High-traffic Next.js employment platform connecting job seekers with corporate recruiters.
+- **UNGE Medical Cannabis Platform:** E-commerce and compliance-focused web platform.
+- **Saim Tailor Management CMS:** Custom inventory and order management dashboard.
+- **Oracles Force Corporate Web:** Modern responsive corporate web presence.
+- **TerraMore Health Analytics:** Data-driven health analytics dashboard.
+
+## Frequently Answered Questions (FAQs)
+- **What is Malik Kashan's hourly or project rate?** Rates are competitive and tailored based on project scope. Contact via email or WhatsApp for a free quote.
+- **Does Malik Kashan work with international clients?** Yes, 90%+ of clients are based in the USA, UK, Canada, UAE, and Europe.
+- **How fast can a website be delivered?** Standard landing pages take 3-5 days, while complex Next.js/WordPress applications take 2-4 weeks.

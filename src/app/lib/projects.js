@@ -28,23 +28,27 @@ export const PROJECT_DATA = [
       "Structured the landing page around clear audience journeys, concise event messaging, and highly visible participation and opportunity links.",
   },
   {
-    title: "Saim Tailor Management CMS",
-    slug: "saim-tailor-management-cms",
-    category: "Full-Stack Web App",
-    description: "A comprehensive tailor shop management and CMS platform for tracking orders, customer measurements, invoices, and business workflows.",
-    longDescription: "Saim Tailor Management CMS is an end-to-end software solution designed specifically for tailoring businesses and apparel shops. It streamlines order management, customer measurements, billing, inventory, and staff workflow coordination with an intuitive dashboard and secure backend architecture.",
-    liveDemo: "https://oraclestailor-cms.onrender.com/",
-    github: "https://github.com/kashanalideveloper/saim-tailor",
-    image: "/tailor-software.PNG",
-    technologies: ["React.js", "Node.js", "Express", "Tailwind CSS", "Database CMS"],
+    title: "UNGE Medical Cannabis Website",
+    slug: "unge-medical-cannabis-website",
+    category: "Corporate Website",
+    description:
+      "A bold, science-led website for UNGE, presenting its medical cannabis focus through a refined visual identity, product pages, and clear company information.",
+    longDescription:
+      "The UNGE website introduces a medical cannabis company focused on science, health, and innovation. Its dark, editorial visual direction pairs strong typography with botanical imagery, while the navigation gives visitors direct paths to the company's science, products, innovation, and contact information.",
+    liveDemo: "https://unge-project.vercel.app/",
+    github: "https://github.com/kashanalideveloper/unge-project",
+    image: "/unge-project.png",
+    technologies: ["Corporate Website", "Responsive Design", "Frontend Development"],
     features: [
-      "Order tracking and customer measurement profiles",
-      "Automated invoice generation and billing records",
-      "Inventory and fabric stock management",
-      "Responsive admin dashboard with real-time analytics",
+      "Distinctive dark visual identity with botanical imagery",
+      "Dedicated navigation for science, products, innovation, and company information",
+      "Prominent contact and company introduction calls to action",
+      "Responsive, editorial-style page composition",
     ],
-    challenge: "Tailoring businesses struggle with manual paper records, lost measurements, and disorganized order tracking.",
-    solution: "Built a centralized web-based CMS that digitizes customer profiles, order workflows, and status updates for maximum operational efficiency.",
+    challenge:
+      "Presenting a science-oriented medical cannabis brand with a confident visual identity while keeping key information and navigation easy to find.",
+    solution:
+      "Created a focused corporate web experience that pairs high-contrast typography and atmospheric imagery with clear content sections and direct navigation.",
   },
   {
     title: "Source Guy Project",
@@ -75,27 +79,23 @@ export const PROJECT_DATA = [
     solution: "Leveraged modern frontend frameworks to ensure smooth interactions and performant delivery.",
   },
   {
-    title: "UNGE Medical Cannabis Website",
-    slug: "unge-medical-cannabis-website",
-    category: "Corporate Website",
-    description:
-      "A bold, science-led website for UNGE, presenting its medical cannabis focus through a refined visual identity, product pages, and clear company information.",
-    longDescription:
-      "The UNGE website introduces a medical cannabis company focused on science, health, and innovation. Its dark, editorial visual direction pairs strong typography with botanical imagery, while the navigation gives visitors direct paths to the company's science, products, innovation, and contact information.",
-    liveDemo: "https://unge-project.vercel.app/",
-    github: "https://github.com/kashanalideveloper/unge-project",
-    image: "/unge-project.png",
-    technologies: ["Corporate Website", "Responsive Design", "Frontend Development"],
+    title: "Saim Tailor Management CMS",
+    slug: "saim-tailor-management-cms",
+    category: "Full-Stack Web App",
+    description: "A comprehensive tailor shop management and CMS platform for tracking orders, customer measurements, invoices, and business workflows.",
+    longDescription: "Saim Tailor Management CMS is an end-to-end software solution designed specifically for tailoring businesses and apparel shops. It streamlines order management, customer measurements, billing, inventory, and staff workflow coordination with an intuitive dashboard and secure backend architecture.",
+    liveDemo: "https://oraclestailor-cms.onrender.com/",
+    github: "https://github.com/kashanalideveloper/saim-tailor",
+    image: "/tailor-software.PNG",
+    technologies: ["React.js", "Node.js", "Express", "Tailwind CSS", "Database CMS"],
     features: [
-      "Distinctive dark visual identity with botanical imagery",
-      "Dedicated navigation for science, products, innovation, and company information",
-      "Prominent contact and company introduction calls to action",
-      "Responsive, editorial-style page composition",
+      "Order tracking and customer measurement profiles",
+      "Automated invoice generation and billing records",
+      "Inventory and fabric stock management",
+      "Responsive admin dashboard with real-time analytics",
     ],
-    challenge:
-      "Presenting a science-oriented medical cannabis brand with a confident visual identity while keeping key information and navigation easy to find.",
-    solution:
-      "Created a focused corporate web experience that pairs high-contrast typography and atmospheric imagery with clear content sections and direct navigation.",
+    challenge: "Tailoring businesses struggle with manual paper records, lost measurements, and disorganized order tracking.",
+    solution: "Built a centralized web-based CMS that digitizes customer profiles, order workflows, and status updates for maximum operational efficiency.",
   },
   {
     title: "Oracles Force",
@@ -165,28 +165,5 @@ export const PROJECT_DATA = [
       "Handling high-frequency state updates and real-time data synchronization without compromising UI responsiveness.",
     solution:
       "Implemented optimized React context hooks and efficient memoization strategies paired with Firebase real-time listeners.",
-  },
-  {
-    title: "Task Management System",
-    slug: "task-management-system",
-    category: "Full-Stack Web App",
-    description:
-      "A modern task management and team productivity system for organizing workflows, tracking project milestones, and collaborating in real time.",
-    longDescription:
-      "The Task Management System is a robust web application designed to help teams streamline daily operations, assign tasks, monitor progress via interactive Kanban boards, and meet project deadlines efficiently with secure authentication and real-time database synchronization.",
-    liveDemo: "https://task-managenment-system.vercel.app/",
-    github: "",
-    image: "/taskmaganmenttool.png",
-    technologies: ["React.js", "Next.js", "Tailwind CSS", "REST API", "Database"],
-    features: [
-      "Interactive task boards and workflow status pipelines",
-      "Team member assignment and priority tagging",
-      "Real-time progress tracking and completion analytics",
-      "Secure user authentication and responsive layout",
-    ],
-    challenge:
-      "Building a frictionless drag-and-drop or status-update workflow that keeps teams synchronized across multiple devices without latency.",
-    solution:
-      "Engineered an optimized React component state architecture paired with responsive Tailwind UI layouts and fast API routing.",
   },
 ];

@@ -1,10 +1,29 @@
-# Malik Kashan - Web Developer Portfolio
-# URL: https://kashanalideveloper-portfolio.vercel.app
+# Malik Kashan - Senior Frontend & Web Developer Portfolio
+# URL: https://malik-kashan-portfolio.vercel.app/
 # Name: Malik Kashan
-# Role: Web Developer
-# Location: Lahore, Pakistan
-# Expertise: React, Next.js, Shopify, Tailwind CSS
-# Services: Custom web development, Shopify stores, Next.js applications, React portfolios
-# Contact: kashanalikot@gmail.com
-# GitHub: https://github.com/kashanalideveloper
-# LinkedIn: https://linkedin.com/in/malik-kashan
+# Role: Senior Frontend & Web Developer / WordPress Expert
+# Location: Lahore, Pakistan (Available for Remote & Worldwide Clients in USA, UK, Canada, Australia, UAE, Europe)
+# Expertise: React 19, Next.js 16, TypeScript, Tailwind CSS, Node.js, Python, WordPress, WooCommerce, Shopify, Core Web Vitals Optimization, UI/UX Design, AI Integration
+# Services: Custom web development, Next.js web applications, React single-page apps, custom WordPress development, e-commerce storefronts, website speed optimization, UI/UX conversion optimization, headless Shopify stores
+# Key Projects: SANEM National Employment Fair, Saim Tailor Management CMS, UNGE Medical Cannabis Platform, Oracles Force Corporate Web, Kofi Ofori-Mensah Portfolio, TerraMore Health Analytics
+# Contact Email: kashanalikot@gmail.com
+# Phone / WhatsApp: +92 328 1944386
+# GitHub: https://github.com/kashanalideveloper/
+# LinkedIn: https://www.linkedin.com/in/kashan-ali-62401a420/
+
+## About Malik Kashan
+Malik Kashan is an elite freelance Full-Stack & Frontend Web Developer based in Lahore, Pakistan, delivering high-performance, responsive, and SEO-optimized web solutions for startups, enterprises, and agencies worldwide. Specializing in Next.js, React, and WordPress engineering, Malik helps businesses scale with lightning-fast page speeds, robust security, and exceptional UI/UX design.
+
+## Core Technical Stack & Skills
+- Frontend Frameworks: Next.js (App Router), React, Tailwind CSS, TypeScript
+- Backend & Databases: Node.js, Express, Python (FastAPI/Django), PostgreSQL, MongoDB
+- E-Commerce & CMS: WordPress (Custom themes, Gutenberg, Elementor), WooCommerce, Shopify Storefront API
+- Performance & SEO: Core Web Vitals (LCP, INP, CLS), Google Lighthouse 95+, JSON-LD Schema, Server-Side Rendering (SSR)
+
+## Key Pages & Sections
+- Home & Overview: https://malik-kashan-portfolio.vercel.app/
+- About Developer: https://malik-kashan-portfolio.vercel.app/about
+- Projects Portfolio: https://malik-kashan-portfolio.vercel.app/projects
+- Services & Offerings: https://malik-kashan-portfolio.vercel.app/services
+- Web Development Blog: https://malik-kashan-portfolio.vercel.app/blog
+- Direct Contact / Booking: https://malik-kashan-portfolio.vercel.app/contact

@@ -35,6 +35,17 @@ export default function BlogArticleLayout({
 
   const [activeId, setActiveId] = useState("");
   const [copied, setCopied] = useState(false);
+  const [commentsList, setCommentsList] = useState([]);
+  const [commentTrigger, setCommentTrigger] = useState(0);
+
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(`blog_comments_${slug}`) || "[]");
+      setCommentsList(stored);
+    } catch (e) {
+      setCommentsList([]);
+    }
+  }, [slug, commentTrigger]);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(articleUrl);
@@ -136,6 +147,20 @@ export default function BlogArticleLayout({
               <p className="text-base sm:text-lg text-brandInk dark:text-brandInk leading-relaxed font-medium border-l-4 border-brandPrimary pl-4 mb-8">
                 {intro}
               </p>
+
+              {/* Featured Article Banner Image */}
+              {article && article.image && (
+                <div className="my-8 relative w-full aspect-video rounded-3xl overflow-hidden border border-brandLine bg-brandSoft shadow-md">
+                  <Image
+                    src={article.image}
+                    alt={title}
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 768px) 100vw, 800px"
+                  />
+                </div>
+              )}
 
               {/* Share This Article Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 my-8 p-4 rounded-2xl bg-brandSoft/40 border border-brandLine/80 shadow-xs">
@@ -323,6 +348,109 @@ export default function BlogArticleLayout({
                 </div>
               </div>
 
+              {/* Reader Comments Section */}
+              <div id="article-comments" className="mt-12 rounded-2xl bg-white dark:bg-slate-900 border border-brandLine/80 p-6 sm:p-8 shadow-xs">
+                <h3 className="text-base sm:text-lg font-bold text-brandInk dark:text-white uppercase tracking-tight mb-2 flex items-center gap-2">
+                  <svg className="w-5 h-5 text-brandPrimary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  Discussion &amp; Comments
+                </h3>
+                <p className="text-xs text-brandMuted dark:text-slate-400 mb-6 font-light">
+                  Have a question, feedback, or suggestion about this article? Drop a comment below! (Comments are saved locally on your device).
+                </p>
+
+                {/* Comment Form */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const nameInput = e.target.elements.commentName;
+                    const textInput = e.target.elements.commentText;
+                    if (!nameInput.value.trim() || !textInput.value.trim()) return;
+
+                    const newComment = {
+                      id: Date.now().toString(),
+                      slug: slug,
+                      name: nameInput.value.trim(),
+                      text: textInput.value.trim(),
+                      date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+                    };
+
+                    try {
+                      const existing = JSON.parse(localStorage.getItem(`blog_comments_${slug}`) || "[]");
+                      const updated = [newComment, ...existing];
+                      localStorage.setItem(`blog_comments_${slug}`, JSON.stringify(updated));
+                      window.dispatchEvent(new Event("storage"));
+                    } catch (err) {}
+
+                    nameInput.value = "";
+                    textInput.value = "";
+                    setCommentTrigger((prev) => prev + 1);
+                  }}
+                  className="space-y-4 mb-8"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[11px] font-mono uppercase tracking-wider text-brandInk dark:text-slate-300 font-bold mb-1.5">
+                        Your Name <span className="text-brandPrimary">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="commentName"
+                        required
+                        placeholder="e.g. Ali Ahmed"
+                        className="w-full px-4 py-2.5 rounded-xl border border-brandLine bg-brandBg dark:bg-slate-800 text-xs text-brandInk dark:text-white focus:outline-none focus:border-brandPrimary transition-colors"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-brandInk dark:text-slate-300 font-bold mb-1.5">
+                      Your Comment / Question <span className="text-brandPrimary">*</span>
+                    </label>
+                    <textarea
+                      name="commentText"
+                      required
+                      rows={3}
+                      placeholder="Share your thoughts or ask a question about this topic..."
+                      className="w-full px-4 py-2.5 rounded-xl border border-brandLine bg-brandBg dark:bg-slate-800 text-xs text-brandInk dark:text-white focus:outline-none focus:border-brandPrimary transition-colors resize-y"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center px-6 py-2.5 bg-brandPrimary text-white text-xs font-bold uppercase tracking-widest rounded-xl shadow-md shadow-brandPrimary/20 hover:bg-brandSecondary transition-all cursor-pointer"
+                  >
+                    Post Comment →
+                  </button>
+                </form>
+
+                {/* Comments List */}
+                <div className="space-y-4 border-t border-brandLine/60 pt-6">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-brandInk dark:text-slate-300 mb-4">
+                    Recent Comments ({commentsList.length})
+                  </h4>
+                  {commentsList.length === 0 ? (
+                    <p className="text-xs text-brandMuted dark:text-slate-400 italic py-3 bg-brandSoft/30 rounded-xl px-4 text-center">
+                      No comments yet. Be the first to share your thoughts!
+                    </p>
+                  ) : (
+                    commentsList.map((c) => (
+                      <div key={c.id} className="p-4 rounded-2xl bg-brandBg dark:bg-slate-800 border border-brandLine/60">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs font-bold text-brandInk dark:text-white flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-brandPrimary" />
+                            {c.name}
+                          </span>
+                          <span className="text-[10px] font-mono text-brandMuted">{c.date}</span>
+                        </div>
+                        <p className="text-xs text-brandMuted dark:text-slate-300 font-light leading-relaxed pl-4">
+                          {c.text}
+                        </p>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
               {/* Related posts */}
               {related.length > 0 && (
                 <div className="mt-12">
@@ -349,7 +477,7 @@ export default function BlogArticleLayout({
             </article>
 
             {/* ── RIGHT SIDEBAR ── */}
-            <aside className="lg:w-80 xl:w-96 shrink-0 space-y-6 lg:pt-0">
+            <aside className="lg:w-80 xl:w-96 shrink-0 space-y-6 lg:sticky lg:top-28 lg:self-start">
               <BlogNewsletterSignup />
 
               {/* Table of contents */}
@@ -365,7 +493,7 @@ export default function BlogArticleLayout({
                       const isActive = activeId === id;
                       return (
                         <li key={i}>
-                          <a href={`#${id}`} className={`group flex items-center gap-3.5 rounded-xl py-2 px-3 transition-all ${isActive ? "bg-brandPrimary/15 text-brandPrimary font-semibold shadow-xs border border-brandPrimary/30" : "hover:bg-brandBg dark:hover:bg-slate-800"}`}>
+                          <a href={`#${id}`} className={`group flex items-center gap-3.5 rounded-xl py-2 px-3 transition-all border ${isActive ? "bg-brandPrimary/15 text-brandPrimary font-semibold shadow-xs border-brandPrimary/30" : "border-transparent hover:bg-brandBg dark:hover:bg-slate-800"}`}>
                             <span className={`w-7 shrink-0 rounded-lg px-1.5 py-1 text-center font-mono text-[10px] font-bold transition-colors ${isActive ? "bg-brandPrimary text-white shadow-xs" : "bg-brandPrimary/10 text-brandPrimary group-hover:bg-brandPrimary group-hover:text-white"}`}>
                               {String(i + 1).padStart(2, "0")}
                             </span>
@@ -381,7 +509,7 @@ export default function BlogArticleLayout({
                       const isActive = activeId === id;
                       return (
                         <li>
-                          <a href={`#${id}`} className={`group flex items-center gap-3.5 rounded-xl py-2 px-3 transition-all ${isActive ? "bg-brandPrimary/15 text-brandPrimary font-semibold shadow-xs border border-brandPrimary/30" : "hover:bg-brandBg dark:hover:bg-slate-800"}`}>
+                          <a href={`#${id}`} className={`group flex items-center gap-3.5 rounded-xl py-2 px-3 transition-all border ${isActive ? "bg-brandPrimary/15 text-brandPrimary font-semibold shadow-xs border-brandPrimary/30" : "border-transparent hover:bg-brandBg dark:hover:bg-slate-800"}`}>
                             <span className={`w-7 shrink-0 rounded-lg px-1.5 py-1 text-center font-mono text-[10px] font-bold transition-colors ${isActive ? "bg-brandPrimary text-white shadow-xs" : "bg-brandPrimary/10 text-brandPrimary group-hover:bg-brandPrimary group-hover:text-white"}`}>
                               {String(sections.length + 1).padStart(2, "0")}
                             </span>
